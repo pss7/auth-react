@@ -15,7 +15,8 @@
     {
       "name": "테스트",
       "email": "test@test.com",
-      "id": "3L9NIYd"
+      "id": "3L9NIYd",
+      "password": "test1234"
     },
     {
       "name": "테스트",
@@ -46,6 +47,12 @@
       "email": "asdasd@asdsad.com",
       "password": "dasdasdasd",
       "id": "yo-Bdb3"
+    },
+    {
+      "name": "홍길동7",
+      "email": "test7@test.com",
+      "password": "test1234",
+      "id": "H7e_4kT"
     }
   ]
 }
