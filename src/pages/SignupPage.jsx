@@ -120,16 +120,20 @@ export default function SignupPage() {
 
       setSubmitting(true);
 
-      await signup(formData);
+      const result = await signup({
+        name: formData.name,
+        email: formData.email,
+        password: formData.password
+      });
 
-      alert("회원 등록 완료");
+      alert(result.message);
 
       navigate("/auth/login");
 
     } catch (error) {
 
       console.error(error);
-      alert("회원 등록 실패");
+      alert(error.message);
 
     } finally {
 

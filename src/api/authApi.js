@@ -1,24 +1,24 @@
-import { supabase } from "../lib/supabaseClient";
-
 /* 회원가입 */
 export async function signup(data) {
 
-  const { data: response, error } = await supabase.auth.signUp({
-
-    email: data.email,
-    password: data.password,
-    options: {
-      data: {
-        name: data.name
-      }
-    }
-
+  const response = await fetch("/api/auth/signup", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      name: data.name.trim(),
+      email: data.email.trim(),
+      password: data.password
+    })
   });
 
-  if (error) {
-    throw error;
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "회원가입에 실패했습니다.");
   }
 
-  return response;
+  return result;
 
 }
