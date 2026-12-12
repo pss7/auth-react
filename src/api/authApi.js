@@ -1,7 +1,7 @@
 /* 회원가입 */
 export async function signup(data){
 
-  const response = await fetch('api/auth/signup',{
+  const response = await fetch('/api/auth/signup',{
     method: "POST",
     headers: {
       "Content-Type": "application/json"
