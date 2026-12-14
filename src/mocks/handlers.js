@@ -21,6 +21,26 @@ export const handlers = [
       }
     );
 
+  }),
+
+  /* 로그인 API */
+  http.post("/api/auth/login", async function ({ request }) {
+
+    const data = await request.json();
+
+    return HttpResponse.json(
+      {
+        message: "로그인 완료",
+        user: {
+          id: 1,
+          email: data.email
+        }
+      },
+      {
+        status: 200
+      }
+    );
+
   })
 
 ];
