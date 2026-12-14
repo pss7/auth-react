@@ -7,7 +7,7 @@ export async function signup(data){
       "Content-Type": "application/json"
     },
     body: JSON.stringify({
-      data: data.name.trim(),
+      name: data.name.trim(),
       email: data.email.trim(),
       password: data.password
     })
