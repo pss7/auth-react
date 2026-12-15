@@ -29,6 +29,17 @@ export default function SignupPage() {
                 />
               </div>
 
+              {/* 아이디 */}
+              <div className="formItem">
+                <label htmlFor="userId">아이디</label>
+                <input
+                  type="text"
+                  id="userId"
+                  name="userId"
+                  placeholder="아이디를 입력해주세요."
+                />
+              </div>
+
               {/* 이메일 */}
               <div className="formItem">
                 <label htmlFor="email">이메일</label>
