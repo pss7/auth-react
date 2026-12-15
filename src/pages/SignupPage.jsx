@@ -12,6 +12,7 @@ export default function SignupPage() {
   /* 상태관리 */
   const [formData, setFormData] = useState({
     name: "",
+    userId: "",
     email: "",
     password: "",
     passwordCheck: "",
@@ -28,6 +29,12 @@ export default function SignupPage() {
 
     if (!formData.name.trim()) {
       newErrors.name = "이름을 입력해주세요.";
+    }
+
+    if (!formData.userId.trim()) {
+      newErrors.userId = "아이디를 입력해주세요.";
+    } else if (formData.userId.length < 4) {
+      newErrors.userId = "아이디는 4자 이상 입력해주세요.";
     }
 
     if (!formData.email.trim()) {
@@ -122,6 +129,7 @@ export default function SignupPage() {
 
       const result = await signup({
         name: formData.name,
+        userId: formData.userId,
         email: formData.email,
         password: formData.password
       });
@@ -178,6 +186,28 @@ export default function SignupPage() {
                   )
                 }
 
+              </div>
+
+              {/* 아이디 */}
+              <div className="formItem">
+                <label htmlFor="userId">아이디</label>
+                <input
+                  type="text"
+                  id="userId"
+                  name="userId"
+                  value={formData.userId}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  placeholder="아이디를 입력해주세요."
+                />
+
+                {
+                  errors.userId && (
+                    <p className="errorMessage">
+                      {errors.userId}
+                    </p>
+                  )
+                }
               </div>
 
               {/* 이메일 */}

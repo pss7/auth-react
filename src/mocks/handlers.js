@@ -1,46 +1,49 @@
-import { http, HttpResponse } from "msw";
+/* 회원가입 */
+export async function signup(data) {
 
-/* 회원가입 API */
-export const handlers = [
+  const response = await fetch("/api/auth/signup", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      name: data.name.trim(),
+      userId: data.userId.trim(),
+      email: data.email.trim(),
+      password: data.password
+    })
+  });
 
-  http.post("/api/auth/signup", async function ({ request }) {
+  const result = await response.json();
 
-    const data = await request.json();
+  if (!response.ok) {
+    throw new Error(result.message);
+  }
 
-    return HttpResponse.json(
-      {
-        message: "회원가입 완료",
-        user: {
-          id: 1,
-          name: data.name,
-          email: data.email
-        }
-      },
-      {
-        status: 201
-      }
-    );
+  return result;
 
-  }),
+}
 
-  /* 로그인 API */
-  http.post("/api/auth/login", async function ({ request }) {
+/* 로그인 */
+export async function login(data) {
 
-    const data = await request.json();
-
-    return HttpResponse.json(
-      {
-        message: "로그인 완료",
-        user: {
-          id: 1,
-          email: data.email
-        }
-      },
-      {
-        status: 200
-      }
-    );
-
+  const response = await fetch('/api/auth/login', {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      email: data.email.trim(),
+      password: data.password
+    })
   })
 
-];
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message);
+  }
+
+  return result;
+
+}
