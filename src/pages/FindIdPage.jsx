@@ -19,17 +19,17 @@ export default function FindIdPage() {
   const [submitting, setSubmitting] = useState(false);
 
   /* 유효성 검사 */
-  function validateForm(formData) {
+  function validateForm(data) {
 
     const newErrors = {};
 
-    if (!formData.name.trim()) {
+    if (!data.name.trim()) {
       newErrors.name = "이름을 입력해주세요.";
     }
 
-    if (!formData.email.trim()) {
+    if (!data.email.trim()) {
       newErrors.email = "이메일을 입력해주세요.";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) {
       newErrors.email = "올바른 이메일 형식을 입력해주세요.";
     }
 
