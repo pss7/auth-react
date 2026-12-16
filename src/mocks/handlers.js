@@ -1,49 +1,94 @@
-/* 회원가입 */
-export async function signup(data) {
+import { http, HttpResponse } from "msw";
 
-  const response = await fetch("/api/auth/signup", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      name: data.name.trim(),
-      userId: data.userId.trim(),
-      email: data.email.trim(),
+const users = [];
+
+export const handlers = [
+
+  /* 회원가입 API */
+  http.post("/api/auth/signup", async function ({ request }) {
+
+    const data = await request.json();
+
+    /* 아이디 중복 검사 */
+    const existingUser = users.find(function (item) {
+      return item.userId === data.userId;
+    });
+
+    if (existingUser) {
+      return HttpResponse.json(
+        {
+          message: "이미 사용 중인 아이디입니다."
+        },
+        {
+          status: 409
+        }
+      );
+    }
+
+    const user = {
+      id: users.length + 1,
+      name: data.name,
+      userId: data.userId,
+      email: data.email,
       password: data.password
-    })
-  });
+    };
 
-  const result = await response.json();
+    users.push(user);
 
-  if (!response.ok) {
-    throw new Error(result.message);
-  }
+    return HttpResponse.json(
+      {
+        message: "회원가입 완료",
+        user: {
+          id: user.id,
+          name: user.name,
+          userId: user.userId,
+          email: user.email
+        }
+      },
+      {
+        status: 201
+      }
+    );
 
-  return result;
+  }),
 
-}
+  /* 로그인 API */
+  http.post("/api/auth/login", async function ({ request }) {
 
-/* 로그인 */
-export async function login(data) {
+    const data = await request.json();
 
-  const response = await fetch('/api/auth/login', {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      email: data.email.trim(),
-      password: data.password
-    })
-  })
+    const user = users.find(function (item) {
+      return (
+        item.email === data.email &&
+        item.password === data.password
+      );
+    });
 
-  const result = await response.json();
+    if (!user) {
+      return HttpResponse.json(
+        {
+          message: "이메일 또는 비밀번호가 일치하지 않습니다."
+        },
+        {
+          status: 401
+        }
+      );
+    }
 
-  if (!response.ok) {
-    throw new Error(result.message);
-  }
+    return HttpResponse.json(
+      {
+        message: "로그인 완료",
+        user: {
+          id: user.id,
+          name: user.name,
+          email: user.email
+        }
+      },
+      {
+        status: 200
+      }
+    );
 
-  return result;
+  }),
 
-}
+];
