@@ -64,9 +64,57 @@ export async function findId(data) {
 
   const result = await response.json();
 
-if (!response.ok) {
+  if (!response.ok) {
     throw new Error(result.message);
-  }  
+  }
+
+  return result;
+
+}
+
+/* 비밀번호 찾기 */
+export async function findPassword(data) {
+
+  const response = await fetch('/api/auth/find-password', {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      userId: data.userId.trim(),
+      email: data.email.trim()
+    })
+  })
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message);
+  }
+
+  return result;
+
+}
+
+/* 비밀번호 재설정 */
+export async function resetPassword(data) {
+
+  const response = await fetch('/api/auth/reset-password', {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      userId: data.userId,
+      password: data.password
+    })
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message);
+  }
 
   return result;
 
