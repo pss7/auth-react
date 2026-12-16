@@ -23,39 +23,39 @@ export default function SignupPage() {
   const [submitting, setSubmitting] = useState(false);
 
   /* 유효성 검사 */
-  function validateForm(formData) {
+  function validateForm(data) {
 
     const newErrors = {};
 
-    if (!formData.name.trim()) {
+    if (!data.name.trim()) {
       newErrors.name = "이름을 입력해주세요.";
     }
 
-    if (!formData.userId.trim()) {
+    if (!data.userId.trim()) {
       newErrors.userId = "아이디를 입력해주세요.";
-    } else if (formData.userId.length < 4) {
+    } else if (data.userId.length < 4) {
       newErrors.userId = "아이디는 4자 이상 입력해주세요.";
     }
 
-    if (!formData.email.trim()) {
+    if (!data.email.trim()) {
       newErrors.email = "이메일을 입력해주세요.";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) {
       newErrors.email = "올바른 이메일 형식을 입력해주세요.";
     }
 
-    if (!formData.password.trim()) {
+    if (!data.password.trim()) {
       newErrors.password = "비밀번호를 입력해주세요.";
-    } else if (formData.password.length < 6) {
+    } else if (data.password.length < 6) {
       newErrors.password = "비밀번호는 6자 이상 입력해주세요.";
     }
 
-    if (!formData.passwordCheck.trim()) {
+    if (!data.passwordCheck.trim()) {
       newErrors.passwordCheck = "비밀번호 확인을 입력해주세요.";
-    } else if (formData.password !== formData.passwordCheck) {
+    } else if (data.password !== data.passwordCheck) {
       newErrors.passwordCheck = "비밀번호가 일치하지 않습니다.";
     }
 
-    if (!formData.agree) {
+    if (!data.agree) {
       newErrors.agree = "이용약관 및 개인정보 처리방침에 동의해주세요.";
     }
 
